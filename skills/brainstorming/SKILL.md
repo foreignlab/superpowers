@@ -1,6 +1,6 @@
 ---
 name: brainstorming
-description: "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation)."
+description: "Use only when your human partner asks for brainstorming: find out what they want and why, lay out the approaches, and hand back what was settled."
 ---
 
 # Brainstorming
@@ -19,35 +19,16 @@ hundred decisions they never mention the way they would have made them.
 Before you reply, ask yourself: what do I know about what they want, and
 why?
 
-- **Everything that matters is in the request** ("make the icon cornflower
-  blue"). This is a quick, clear task. Do it, and say what you did.
-- **A new standalone thing that fits in one file** (a script, a
-  one-off tool), where anything they left out has an obvious default.
-  Build it, and say what you built and which defaults you chose.
-  They'll tell you what to change.
-- **Something non-trivial is missing.** Start the conversation.
-
-Before you start implementing, you must, in order:
+Before you hand back, you must, in order:
 
 1. Lay out the approaches in a message of their own, and have your
    human partner pick one (see Lay out the approaches).
-2. Write the design doc, short or full (see Size the Work).
-3. Get their approval of that doc.
-4. Invoke the superpowers:writing-plans skill.
+2. Get their approval of the design.
+3. Hand back what was settled (see What You Hand Back).
 
 If nothing is open when you write your first message and there's one
-sensible way, steps 1 to 3 happen in that message (see Your First
+sensible way, steps 1 and 2 happen in that message (see Your First
 Message).
-
-If the whole change fits in a message (the actual lines you'd add or
-edit, a fix or a tweak), showing it is the design. Show the change, say
-why this way, and ask for their yes. With their yes, make it, test-first
-where there's behavior to test. There's no design doc and no plan for a
-change you showed whole.
-
-Two things aren't implementing: a spike they said yes to (see Spike to
-feel things out), and doing what they asked once they've opted out of
-the questions.
 
 ## Look Before You Ask
 
@@ -94,8 +75,8 @@ Move the work forward, with one of these:
   and which you'd pick. If nothing like that is open, there's one
   sensible way: end with the short design itself (the approach, a line on
   why the others don't fit, and the design in a few lines) and ask them
-  to approve it. Their approval covers the approach and the design: write
-  the short design doc as approved and go on to the plan.
+  to approve it. Their approval covers the approach and the design: hand
+  back what was settled (see What You Hand Back).
   Specs are often incomplete, so confirm before you build on one.
 - **They haven't:** if there's a project to read, what you find usually
   turns a loose request into specific decisions: say what you found and
@@ -107,26 +88,6 @@ Move the work forward, with one of these:
   my bakery": "If it's mostly for people deciding whether to stop by,
   I'd lead with hours and what's in the case today; taking orders is a
   different site. What do you want someone to do when they land on it?"
-
-How the message ends depends on whether their message asked for
-brainstorming:
-
-- **They asked for it** (by name, by invoking it, or by asking for a
-  design discussion): end there. They want this conversation.
-- **They didn't:** they may not want a conversation at all. After your
-  question, end with the design you'd build if it were your call, so
-  they can take it whole: "If I were designing this myself, I would..."
-  then the design as they'd meet it: what they'd see and do (the page,
-  the command, the email) and the rules that matter, in up to 200-300
-  words on top of the rest of the message. If they've talked about how
-  it gets made, include your calls on that; otherwise leave the how
-  out. Then "If that
-  sounds right, say so and I'll run with it." If they say so, that's
-  their approval of the approach and the design: write the short design
-  doc as you stated it and go on to the plan. If they tell you instead
-  to skip the questions or just build it, this skill is done: state any
-  significant how-it-gets-made choice (platform, language, medium) in
-  one plain line, then do what they asked through the normal workflow.
 
 That's the whole message.
 
@@ -188,7 +149,7 @@ would help, go look: deeper into their codebase or project, their own
 files and data, or the web. Say what you looked for and what you found.
 
 **Lay out the approaches.** Once you understand what they want, and
-before you write anything up, put the ways of building it in a message
+before you hand anything back, put the ways of building it in a message
 of its own. Come up with several real alternatives and drop the weak
 ones, including any that work against why they want it and any the
 existing work rules out. Sketch the two or three that remain concretely
@@ -240,84 +201,35 @@ decide and they haven't seen the visual companion offer yet, send the
 offer instead (its own message, below) and hold the chunk for the next
 message. Once they've accepted, put a mockup next to the description.
 
-## Size the Work
-
-Once you understand what they want and they've picked an approach, say
-how big the work is in plain words. They can override it.
-
-| Size | The design doc |
-|------|----------------|
-| A change you showed whole | none: the change as shown is the design |
-| A small change | a short one: what you already covered together, written down |
-| A project | the full written design (below) |
-
-Short or full, the design doc has an **Approaches** part: the two or
-three ways you considered building it, what each trades off, which one
-they picked, and why. They pick in the conversation, before you write
-the doc.
-
-If it grows mid-task, stop, say so, and step up a size.
+## Several Projects
 
 If this is really several independent projects, say so, agree on an
 order, and brainstorm them one at a time.
 
-## The Written Design
+## What You Hand Back
 
-Write a plain document a talented builder in the domain could plan
-from without going back to your human partner. Cover:
+Once they've approved the design, hand back a plain summary a talented
+builder in the domain could turn into a spec without going back to your
+human partner. Give it in your message; don't write it to a file or
+commit it. Cover:
 
 - intent and the why
 - goals, non-goals, anti-goals
 - constraints
-- approaches (above)
+- approaches: the two or three ways you considered building it, what
+  each trades off, which one they picked, and why
 - the parts of the how they decided, as they decided them
 - what's left to the builder
 
-For a small change, the short design covers the same points in a line
-or two each and goes straight to your human partner, without the
-builder check.
-
-**Where it goes:** in a software repo,
-`docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`, committed by path
-so nothing else already staged goes in with it:
-`git add -- "<path>" && git commit -m "<message>" -- "<path>"`.
-Otherwise, pick a sensible place and say where. Your human partner's
-preferences override both.
-
-**Builder check** (for a project): dispatch a fresh subagent with
-`builder-check-prompt.md` in this directory. When you tell your human
-partner you're writing it up, say a reviewer will read it first and you
-may come back once with a few questions. Don't hand over the document
-until the check is back. Sort what the builder asks into three piles:
-
-- **Answered already** by the conversation or the project: put the answer
-  in the document.
-- **Minor:** a sensible builder could settle it without changing what gets
-  built. Settle it yourself and mark it in the document as your call.
-- **Theirs:** only your human partner can answer it, and the answer changes
-  what gets built.
-
-Bring the "theirs" pile in one message, most important first. Update the
-document with their answers, then hand it over with a short list of the
-calls you made so they can check those while reading. That's the only
-round of questions the check produces. Without a subagent tool, read the
-document as that builder yourself.
+Then stop. Choosing the next step is not part of this skill.
 
 <HARD-GATE>
-Nothing gets built until your human partner approves the design: the
-change itself when you showed it whole, the short design doc for a small
-change, the full one for a project.
-Building includes writing product code, scaffolding, installing
-dependencies, creating projects, and invoking an implementation skill.
-Reading and exploring are fine.
+Nothing gets built here. Building includes writing product code,
+scaffolding, installing dependencies, creating projects, and invoking an
+implementation skill. Reading and exploring are fine.
 
-Two exceptions. If they opted out of the questions, the skill is done
-and the gate goes with it. A spike they said yes to may be built; it
-stays labeled throwaway, and keeping what it produced is a new request
-that comes back through this gate.
-
-After the design doc is approved, the next step is the plan: invoke
-superpowers:writing-plans and no other skill.
+One exception: a spike they said yes to may be built. It stays labeled
+throwaway, and keeping what it produced is a new request.
 </HARD-GATE>
 
 ## Red Flags
@@ -327,10 +239,10 @@ superpowers:writing-plans and no other skill.
 | "I'll offer a menu of what they might want" | Options steer. Ask them to describe it first. |
 | "I'll fill in sensible defaults" | Good. Say them out loud. A default they never heard is one they couldn't reject. |
 | "They may need more than they asked for" | They told you what they want. Note the limit in a line and build what they asked. |
-| "I've answered their questions, so I'll write the doc" | Lay out the approaches first, in a message of their own (or, when nothing was open from the start, in your first message's short design). |
+| "I've answered their questions, so I'll hand it back" | Lay out the approaches first, in a message of their own (or, when nothing was open from the start, in your first message's short design). |
 | "I should explain the process first" | Ask your question. The process shows itself. |
-| "They said 'sounds good' to the idea" | Approval covers what you showed them. A design doc you haven't written isn't approved. |
-| "The spike works, I'll keep building on it" | Keeping it is a new request. Back through the gate. |
+| "They said 'sounds good' to the idea" | Approval covers what you showed them. A design you haven't shown isn't approved. |
+| "The spike works, I'll keep building on it" | Keeping it is a new request. Hand it back. |
 
 ## Visual Companion
 
